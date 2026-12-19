@@ -54,4 +54,5 @@ Warum Preact statt React: gleiche API (`preact/compat`), Bundle ~10× kleiner, F
 ## Getestet / nicht getestet
 
 Getestet: Typecheck, 3 Vitest-Tests, Playwright-E2E (Navigation, Zap, Lautstärke, Standby, Timer an/aus, Filmsuche, Dark-Mode, keine Konsolenfehler) gegen den Mock-Receiver.
-**Nicht getestet:** echter Enigma2-Receiver, Python-Änderungen (`root.py`, `plugin.py`, `vtiaddon.py` nur per `py_compile`, Enigma2-Module fehlen lokal), Python-2-Images, Browser außer Chromium, Auth-Prompt (Basic Auth), Plugin-Setup-Dialog, Modern-UI-Skin im Browser.
+Zusätzlich lesend gegen die echte Box (Vu+ Uno4K, PurE2 7.6, OWIF 2.3.3): Antwortformate und Darstellung stimmen, keine Konsolenfehler.
+**Nicht getestet:** schreibende Aufrufe auf einer echten Box, Python-Änderungen (`root.py`, `plugin.py`, `vtiaddon.py` nur per `py_compile`, Enigma2-Module fehlen lokal), Python-2-Images, Browser außer Chromium, Auth-Prompt (Basic Auth), Plugin-Setup-Dialog, Modern-UI-Skin im Browser.

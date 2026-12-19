@@ -52,9 +52,21 @@ function route(path, q) {
 }
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
+// REAL_BOX=192.168.43.50: forward read-only endpoints to a real receiver instead of the fixtures.
+const READ_ONLY = new Set(['about', 'getcurrent', 'vol', 'powerstate', 'bouquets', 'getservices', 'epgnow', 'timerlist', 'movielist']);
 export function start(port = 8089) {
-  const server = http.createServer((req, res) => {
+  const box = process.env.REAL_BOX;
+  const server = http.createServer(async (req, res) => {
     const u = new URL(req.url, 'http://x');
+    if (box && u.pathname.startsWith('/api/')) {
+      const name = u.pathname.slice(5);
+      // vol/powerstate change state when given set/newstate; only plain reads pass
+      const readOnly = READ_ONLY.has(name) && !u.searchParams.has('set') && !u.searchParams.has('newstate');
+      res.setHeader('content-type', 'application/json');
+      if (!readOnly) return res.end(JSON.stringify({ result: true, message: 'blocked by read-only proxy' }));
+      const r = await fetch(`http://${box}${u.pathname}${u.search}`);
+      return res.end(Buffer.from(await r.arrayBuffer()));
+    }
     if (u.pathname.startsWith('/api/')) {
       res.setHeader('content-type', 'application/json');
       return res.end(JSON.stringify(route(u.pathname.slice(5), u.searchParams)));

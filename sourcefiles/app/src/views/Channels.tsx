@@ -30,8 +30,8 @@ export function Channels() {
               <span class="num">{s.pos}</span>
               <span class="grow">
                 <b>{s.servicename}</b>
-                <small>{s.ev?.title ? `${fmtTime(s.ev.begin_timestamp)} ${s.ev.title}` : ''}</small>
-                {s.ev && <div class="bar thin"><i style={{ width: `${progress(s.ev.begin_timestamp, s.ev.duration_sec, s.ev.now_timestamp)}%` }} /></div>}
+                <small>{s.ev?.begin_timestamp ? `${fmtTime(s.ev.begin_timestamp)} ${s.ev.title}` : ''}</small>
+                {s.ev?.begin_timestamp > 0 && <div class="bar thin"><i style={{ width: `${progress(s.ev.begin_timestamp, s.ev.duration_sec, s.ev.now_timestamp)}%` }} /></div>}
               </span>
             </button>
           </li>

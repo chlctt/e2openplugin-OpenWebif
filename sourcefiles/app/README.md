@@ -28,7 +28,9 @@ npm run e2e        # Playwright gegen den Mock, braucht vorher build und playwri
 
 Der Mock (`mock/server.mjs`) bildet die verwendeten Endpunkte nach (`getcurrent`, `vol`, `powerstate`, `bouquets`, `getservices`,
 `epgnow`, `zap`, `remotecontrol`, `timerlist`, `timertogglestatus`, `timerdelete`, `movielist`, `about`).
-Die Antwortformate stammen aus dem Quelltext (`web.py`, `models/*.py`), **nicht** von einem echten Receiver: bitte auf einer Box gegenprüfen.
+Mit `REAL_BOX=<ip> npm run dev` leitet der Mock die lesenden Endpunkte an einen echten Receiver weiter (schreibende und `vol?set=`/`powerstate?newstate=` werden blockiert).
+Die Formate wurden am 19.12.2026 gegen Vu+ Uno4K (PurE2 7.6, OWIF 2.3.3) geprüft: `about`, `getcurrent`, `vol`, `powerstate`, `bouquets`, `getservices`, `epgnow`, `timerlist`, `movielist` passen.
+Schreibende Aufrufe (`zap`, `remotecontrol`, `timertogglestatus`, `timerdelete`, `vol?set`, `powerstate?newstate`) sind nur gegen den Mock geprüft.
 
 ## Design
 
