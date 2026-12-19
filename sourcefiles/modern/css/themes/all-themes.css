@@ -22,6 +22,8 @@
   --palette--grey-darken-4:#212121;
   --palette--black:        #000;
   --palette--white:        #fff;
+  --palette--tonkuhle:       #A94A22; /* Terrakotta */
+  --palette--tonkuhle-teich: #1A716B; /* Teich */
 
   --main-text-color: var(--palette--white);
   --range-slider-track-color: rgba(200, 200, 200, 0.4);
@@ -67,6 +69,14 @@ dropdown selected
   --background-color--alt:    #000;
   --background-color--active: #0f0f0f;
   --background-color--hover:  #121212;
+}
+
+:root .skin--tonkuhle {
+  --skin-color: var(--palette--tonkuhle);
+}
+
+:root .skin--tonkuhle-teich {
+  --skin-color: var(--palette--tonkuhle-teich);
 }
 
 :root .skin--red {
@@ -163,6 +173,14 @@ dropdown selected
 /* skin selector */
 .color-swatch {
   color: var(--main-text-color);
+}
+
+.swatch--tonkuhle {
+  background-color: var(--palette--tonkuhle);
+}
+
+.swatch--tonkuhle-teich {
+  background-color: var(--palette--tonkuhle-teich);
 }
 
 .swatch--red {
@@ -984,23 +1002,10 @@ body:not(.theme--supabright) .ename {
 
 /* END .theme--neon-blackout */
 
-/* Tonkuhle: Terrakotta-Akzent, Teich-Sekundär, warme Neutrale (Palette wie Yuvomi/Z2M/HA) */
-:root .theme--tonkuhle-dark {
-  color-scheme: dark;
-  --background-color--main:   #26201B;
-  --background-color--alt:    #1C1714;
-  --background-color--active: inherit;
-  --background-color--hover:  #2F2721;
-  --tk-accent: #E07A4F; --tk-accent-strong: #A94A22; --tk-secondary: #4FB3A9;
-  --tk-text: #F2EAE0; --tk-danger: #F2677F; --tk-success: #6FBF73; --tk-warning: #E8B33A;
-}
-:root .theme--tonkuhle-light {
-  color-scheme: light;
-  --background-color--main:   #FFFBF5;
-  --background-color--alt:    #F4EDE3;
-  --background-color--active: inherit;
-  --background-color--hover:  #EFE6D8;
-  --main-text-color: #2B221B;
-  --tk-accent: #A94A22; --tk-accent-strong: #8F3D1B; --tk-secondary: #1A716B;
-  --tk-text: #2B221B; --tk-danger: #B3213F; --tk-success: #2A7430; --tk-warning: #8A5A00;
+/* Tonkuhle: warme Dunkel-Flaechen statt blaugrau, wenn ein Tonkuhle-Skin aktiv ist */
+:root .skin--tonkuhle.theme--city-lights,
+:root .skin--tonkuhle-teich.theme--city-lights {
+  --background-color--main:  #26201B;
+  --background-color--alt:   #1C1714;
+  --background-color--hover: #2F2721;
 }

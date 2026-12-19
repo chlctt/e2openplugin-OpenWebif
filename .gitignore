@@ -23,3 +23,4 @@ plugin/public/modern/js/*.js.LICENSE.txt
 # plugin/controllers/views/responsive/main.tmpl
 # plugin/controllers/views/responsive/ajax/at.tmpl
 # plugin/controllers/views/responsive/ajax/bqe.tmpl
+/sourcefiles/app/node_modules/

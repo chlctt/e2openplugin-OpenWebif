@@ -1,0 +1,36 @@
+# OpenWebif App (Preact)
+
+Neues Frontend, ausgeliefert unter `/app/`. Spricht nur die bestehende JSON-API (`/api/*`), das Backend bleibt unverändert.
+Ausgabe: `plugin/public/app/` (eingecheckt, der Receiver braucht kein Node). Gesamt ca. 8,5 KB JS gzip.
+
+## Aktivieren
+
+Plugin-Einstellungen → „Use new app interface (/app/)“ (`config.OpenWebif.app_enabled`, Standard aus).
+Dann leitet `/` auf `/app/` um. Die bisherigen UIs bleiben über `/?legacy=1` erreichbar.
+`/app/` ist auch ohne den Schalter direkt aufrufbar.
+
+## Umfang (Stand 0.1.0)
+
+Jetzt (Now/Next, Lautstärke, Standby, Fernbedienung), Sender (Bouquets, Zap, Now-Fortschritt), Timer (an/aus, löschen),
+Filme (Suche, Abspielen), Mehr (Hell/Dunkel/System, Receiver-Info).
+**Noch nicht enthalten:** EPG-Suche/Multi-EPG, Timer anlegen/bearbeiten, Bouquet-Editor, AutoTimer, Medien-Player, Screenshot, Einstellungen, Radio, Streaming im Browser, Übersetzungen (UI ist deutsch).
+
+## Entwickeln
+
+```
+cd sourcefiles/app
+npm ci
+npm run dev        # Mock-Receiver auf http://localhost:8089/app/ (zeigt die zuletzt gebauten Dateien)
+npm run build      # schreibt nach plugin/public/app
+npm test           # Vitest (Helfer)
+npm run e2e        # Playwright gegen den Mock, braucht vorher build und playwright (NODE_PATH)
+```
+
+Der Mock (`mock/server.mjs`) bildet die verwendeten Endpunkte nach (`getcurrent`, `vol`, `powerstate`, `bouquets`, `getservices`,
+`epgnow`, `zap`, `remotecontrol`, `timerlist`, `timertogglestatus`, `timerdelete`, `movielist`, `about`).
+Die Antwortformate stammen aus dem Quelltext (`web.py`, `models/*.py`), **nicht** von einem echten Receiver: bitte auf einer Box gegenprüfen.
+
+## Design
+
+Tonkuhle-Palette (Terrakotta `#A94A22`/`#E07A4F`, Teich `#1A716B`/`#4FB3A9`, warme Neutrale), Hell/Dunkel per `prefers-color-scheme`
+oder manuell. Tokens in `src/styles.css`. Die Modern-UI hat zusätzlich die Skins „Tonkuhle“ und „Tonkuhle Teich“.

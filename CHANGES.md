@@ -4,6 +4,8 @@
 * split epg to separate module
 * improve channel number calulation
 * several html fixes
+* add Tonkuhle skins to the modern interface
+* add new Preact app interface at /app/ (optional, config.OpenWebif.app_enabled)
 
 ## Version 1.5.1
 * BQE: add subbouquet via api

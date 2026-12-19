@@ -61,7 +61,7 @@ class RootController(BaseController):
 			self.putChild2("m", static.File(getPublicPath() + "/mobile"))
 		for static_val in ('js', 'css', 'static', 'images', 'fonts'):
 			self.putChild2(static_val, static.File(six.ensure_binary(getPublicPath() + '/' + static_val)))
-		for static_val in ('modern', 'themes', 'webtv', 'vxg'):
+		for static_val in ('modern', 'app', 'themes', 'webtv', 'vxg'):
 			if os.path.exists(getPublicPath(static_val)):
 				self.putChild2(static_val, static.File(six.ensure_binary(getPublicPath() + '/' + static_val)))
 
@@ -106,6 +106,11 @@ class RootController(BaseController):
 	# the "pages functions" must be called P_pagename
 	# example http://boxip/index => P_index
 	def P_index(self, request):
+		# new Preact app; ?legacy=1 keeps the old UIs reachable
+		if config.OpenWebif.app_enabled.value and os.path.exists(getPublicPath('app')) and getUrlArg(request, "legacy", "") != "1":
+			request.setHeader("Location", "/app/")
+			request.setResponseCode(http.FOUND)
+			return ""
 		if config.OpenWebif.responsive_enabled.value and os.path.exists(VIEWS_PATH + "/responsive"):
 			return {}
 		# TODO: enable this if modern UI is finished for mobile

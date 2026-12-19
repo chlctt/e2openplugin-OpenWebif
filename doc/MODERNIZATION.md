@@ -44,3 +44,14 @@ Warum Preact statt React: gleiche API (`preact/compat`), Bundle ~10× kleiner, F
 - Kein Push-Kanal: Live-Status läuft per Polling (`/api/getcurrent`, `/api/statusinfo`); SSE wäre ein späteres Backend-Thema.
 - Vite-Bundle muss ins Repo committed werden (wie bisher die Minified-Assets), sonst braucht jeder Installer Node.
 - Upstream-PR-Fähigkeit: Phase 1 ist klein und unabhängig, Phase 2 sollte als eigene Option (`/app/`) hinter einem Config-Schalter kommen.
+
+## Umsetzungsstand (19.12.2026)
+
+- **Phase 1 erledigt:** Skins `tonkuhle` und `tonkuhle-teich` in der Modern-UI (Swatches im Skin-Tab, Warm-Dunkel in Kombination mit „City Lights“). `all-themes.min.css` neu minifiziert.
+- **Phase 2 begonnen (MVP):** `sourcefiles/app` (Preact + Vite + TS), Route `/app/`, Schalter `app_enabled`, Redirect von `/` mit `?legacy=1` als Ausweg. Umfang und Lücken: `sourcefiles/app/README.md`.
+- **Phase 3 bewusst nicht ausgeführt:** Classic/Mobile zu entfernen ist erst nach Funktionsparität sinnvoll (EPG-Suche, Timer anlegen, Bouquet-Editor, AutoTimer fehlen) und wäre für Upstream ein Breaking Change.
+
+## Getestet / nicht getestet
+
+Getestet: Typecheck, 3 Vitest-Tests, Playwright-E2E (Navigation, Zap, Lautstärke, Standby, Timer an/aus, Filmsuche, Dark-Mode, keine Konsolenfehler) gegen den Mock-Receiver.
+**Nicht getestet:** echter Enigma2-Receiver, Python-Änderungen (`root.py`, `plugin.py`, `vtiaddon.py` nur per `py_compile`, Enigma2-Module fehlen lokal), Python-2-Images, Browser außer Chromium, Auth-Prompt (Basic Auth), Plugin-Setup-Dialog, Modern-UI-Skin im Browser.

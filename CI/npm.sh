@@ -18,6 +18,8 @@ npm run build-css
 npm run build-classic-css
 npm run build-classic-js
 npm run build-js
+npm ci --prefix app
+npm run build --prefix app
 cd ..
 git add -u
 git add *

@@ -158,6 +158,7 @@ class OpenWebifConfig(Screen, ConfigListScreen):
 		self.list = []
 		self.list.append((_("OpenWebInterface Enabled"), config.OpenWebif.enabled))
 		if config.OpenWebif.enabled.value:
+			self.list.append((_("Use new app interface (/app/)"), config.OpenWebif.app_enabled))
 			self.list.append((_("Use modern interface"), config.OpenWebif.responsive_enabled))
 			if config.OpenWebif.responsive_enabled.value:
 				self.list.append((_("Theme mode"), config.OpenWebif.responsive_themeMode))

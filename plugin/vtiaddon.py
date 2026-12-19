@@ -214,7 +214,7 @@ THEMES = [
 ]
 
 COLORS = [
-	'black', ('grey-darken-4', 'dark grey'), 'blue-grey', 'grey', 'red', 'pink', 'purple',
+	'tonkuhle', ('tonkuhle-teich', 'tonkuhle teich'), 'black', ('grey-darken-4', 'dark grey'), 'blue-grey', 'grey', 'red', 'pink', 'purple',
 	('deep-purple', 'deep purple'), 'indigo', 'blue', ('light-blue', 'light blue'), 'cyan',
 	'teal', 'green', ('light-green', 'light green'), 'lime', 'yellow', 'amber', 'orange',
 	('deep-orange', 'deep orange'), 'brown', 'white'
@@ -223,6 +223,7 @@ COLORS = [
 
 def expandConfig():
 	config.OpenWebif.responsive_enabled = ConfigYesNo(default=False)
+	config.OpenWebif.app_enabled = ConfigYesNo(default=False)
 	config.OpenWebif.responsive_themeMode = ConfigSelection(default="supabright", choices=THEMES)
 	config.OpenWebif.responsive_skinColor = ConfigSelection(default="black", choices=COLORS)
 	config.OpenWebif.responsive_epgsearch_only_bq = ConfigYesNo(default=True)
