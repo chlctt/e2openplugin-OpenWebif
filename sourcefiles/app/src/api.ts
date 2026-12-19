@@ -19,3 +19,10 @@ export function progress(begin: number, duration: number, now: number): number {
 }
 
 export const piconUrl = (sref: string) => `/picon/${sref.replace(/:/g, '_').replace(/_$/, '')}.png`;
+
+/** EPG texts arrive with HTML entities (&quot;); a textarea decodes them without ever executing markup. */
+export function decodeEntities(s: string): string {
+  const t = document.createElement('textarea');
+  t.innerHTML = s;
+  return t.value;
+}

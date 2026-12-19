@@ -25,8 +25,8 @@ export function Channels() {
       {(bq.error || list.error) && <p class="error" role="alert">{bq.error || list.error}</p>}
       <ul class="list">
         {(list.data ?? []).filter((s: any) => s.servicereference && !s.servicereference.startsWith('1:64:')).map((s: any) => (
-          <li>
-            <button class={`row item ${zapped === s.servicereference ? 'on' : ''}`} onClick={() => zap(s)}>
+          <li class="row">
+            <button class={`grow row item ${zapped === s.servicereference ? 'on' : ''}`} onClick={() => zap(s)}>
               <span class="num">{s.pos}</span>
               <span class="grow">
                 <b>{s.servicename}</b>
@@ -34,6 +34,7 @@ export function Channels() {
                 {s.ev?.begin_timestamp > 0 && <div class="bar thin"><i style={{ width: `${progress(s.ev.begin_timestamp, s.ev.duration_sec, s.ev.now_timestamp)}%` }} /></div>}
               </span>
             </button>
+            <a class="epglink" href={`#/epg/${encodeURIComponent(s.servicereference)}`} aria-label={`Programm ${s.servicename}`}>EPG</a>
           </li>
         ))}
       </ul>

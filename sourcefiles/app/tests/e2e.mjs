@@ -29,6 +29,15 @@ try {
   await page.waitForFunction(async () => (await (await fetch('/api/__state')).json()).zapped.includes(':2:'));
   await shot('channels');
 
+  await page.getByRole('link', { name: 'Programm ZDF HD' }).click();
+  await page.getByText('Sendung 2').waitFor();
+  await page.getByRole('button', { name: /Sendung 2/ }).click();
+  await page.getByText('Lang mit "Zitat"').waitFor();
+  await page.getByRole('button', { name: 'Timer anlegen' }).click();
+  await page.getByText('Timer angelegt').waitFor();
+  assert.equal((await state()).timerAdds, 1);
+  await shot('epg');
+
   await page.getByRole('link', { name: /Timer/ }).click();
   await page.getByText('Tatort').waitFor();
   await page.getByRole('button', { name: 'Deaktivieren' }).click();
