@@ -49,9 +49,19 @@ try {
   await shot('search');
 
   await page.getByRole('link', { name: /Timer/ }).click();
-  await page.getByText('Tatort').waitFor();
-  await page.getByRole('button', { name: 'Deaktivieren' }).click();
-  await page.getByRole('button', { name: 'Aktivieren' }).nth(0).waitFor();
+  await page.getByRole('heading', { name: 'Timer' }).waitFor();
+  await page.getByText('Tatort', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Bearbeiten' }).first().click();
+  await page.getByLabel('Name').fill('Tatort (neu)');
+  await page.getByRole('button', { name: 'Speichern' }).click();
+  await page.getByText('Tatort (neu)').waitFor();
+  const ch = (await state()).lastChange;
+  assert.equal(ch.name, 'Tatort (neu)');
+  assert.equal(ch.disabled, '0');
+  assert.ok(+ch.end > +ch.begin && ch.beginOld && ch.channelOld);
+  await shot('timer-edit');
+  await page.getByRole('button', { name: 'Deaktivieren' }).first().click();
+  await page.getByRole('button', { name: 'Aktivieren' }).first().waitFor();
   await shot('timers');
 
   await page.getByRole('link', { name: /Filme/ }).click();

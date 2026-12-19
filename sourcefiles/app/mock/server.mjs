@@ -46,6 +46,13 @@ function route(path, q) {
     case 'remotecontrol': return { result: true };
     case 'timerlist': return { result: true, timers };
     case 'timertogglestatus': { const t = timers.find((x) => x.begin == q.get('begin')); if (t) t.disabled = t.disabled ? 0 : 1; return { result: true }; }
+    case 'timerchange': {
+      state.lastChange = Object.fromEntries(q);
+      const t = timers.find((x) => x.begin == q.get('beginOld') && x.serviceref === q.get('channelOld'));
+      if (!t) return { result: false, message: 'timer not found' };
+      t.name = q.get('name'); t.begin = +q.get('begin'); t.end = +q.get('end');
+      return { result: true, message: 'Timer changed' };
+    }
     case 'timerdelete': { const i = timers.findIndex((x) => x.begin == q.get('begin')); if (i >= 0) timers.splice(i, 1); return { result: true }; }
     case 'movielist': return { result: true, movies, directories: [], bookmarks: [] };
     case 'about': return { info: { brand: 'Vu+', model: 'Uno 4K SE', imagedistro: 'openATV', imagever: '7.5', webifver: 'OWIF 2.0-mock' } };
