@@ -38,6 +38,16 @@ try {
   assert.equal((await state()).timerAdds, 1);
   await shot('epg');
 
+  await page.getByRole('link', { name: 'Sender', exact: true }).click();
+  await page.getByLabel('Programm durchsuchen').fill('tatort');
+  await page.getByRole('button', { name: 'Suchen' }).click();
+  await page.getByText('Tatort (tatort)').waitFor();
+  await page.getByRole('button', { name: /Tatort \(tatort\)/ }).click();
+  await page.getByRole('button', { name: 'Timer anlegen' }).click();
+  await page.getByText('Timer angelegt').waitFor();
+  assert.equal((await state()).timerAdds, 2);
+  await shot('search');
+
   await page.getByRole('link', { name: /Timer/ }).click();
   await page.getByText('Tatort').waitFor();
   await page.getByRole('button', { name: 'Deaktivieren' }).click();

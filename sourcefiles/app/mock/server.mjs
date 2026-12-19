@@ -40,6 +40,7 @@ function route(path, q) {
     case 'getservices': return { result: true, services };
     case 'epgnow': return { result: true, events: services.slice(0, 3).map((s, i) => ev(s, ['Tagesschau', 'heute', 'Die Alpen'][i])) };
     case 'epgservice': return { result: true, events: Array.from({ length: 6 }, (_, i) => ({ id: 100 + i, sref: q.get('sRef'), sname: 'ZDF HD', begin_timestamp: now + i * 3600, duration_sec: 3300, title: `Sendung ${i + 1}`, shortdesc: 'Kurz', longdesc: 'Lang mit &quot;Zitat&quot;', genre: 'Film' })) };
+    case 'epgsearch': return { result: true, events: q.get('search') === 'nichts' ? [] : [{ id: 7, sref: services[1].servicereference, sname: 'ZDF HD', begin_timestamp: now + 7200, duration_sec: 5400, title: `Tatort (${q.get('search')})`, shortdesc: 'Krimi', longdesc: 'Ermittlungen', genre: 'Krimi' }] };
     case 'timeraddbyeventid': state.timerAdds = (state.timerAdds ?? 0) + 1; return { result: true, message: 'Timer added' };
     case 'zap': state.zapped = q.get('sRef'); return { result: true };
     case 'remotecontrol': return { result: true };
@@ -55,7 +56,7 @@ function route(path, q) {
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
 // REAL_BOX=192.168.43.50: forward read-only endpoints to a real receiver instead of the fixtures.
-const READ_ONLY = new Set(['about', 'getcurrent', 'vol', 'powerstate', 'bouquets', 'getservices', 'epgnow', 'timerlist', 'movielist', 'epgservice']);
+const READ_ONLY = new Set(['about', 'getcurrent', 'vol', 'powerstate', 'bouquets', 'getservices', 'epgnow', 'timerlist', 'movielist', 'epgservice', 'epgsearch']);
 export function start(port = 8089) {
   const box = process.env.REAL_BOX;
   const server = http.createServer(async (req, res) => {

@@ -19,6 +19,10 @@ export function Channels() {
   return (
     <>
       <h1>Sender</h1>
+      <form class="row" onSubmit={(e) => { e.preventDefault(); const q = new FormData(e.currentTarget as HTMLFormElement).get('q')?.toString().trim(); if (q) location.hash = `#/search/${encodeURIComponent(q)}`; }}>
+        <input class="grow" type="search" name="q" placeholder="Programm durchsuchen" aria-label="Programm durchsuchen" />
+        <button type="submit">Suchen</button>
+      </form>
       <select aria-label="Bouquet" value={active} onChange={(e) => setRef((e.target as HTMLSelectElement).value)}>
         {bouquets.map(([r, n]) => <option value={r}>{n}</option>)}
       </select>

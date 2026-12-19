@@ -30,7 +30,8 @@ small { display: block; font-size: .85rem; }
 .list { list-style: none; padding: 0; margin: 12px 0; }
 .list > li:not(.card) { border-bottom: 1px solid var(--line); }
 button, select, input { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-height: 44px; }
-select, input[type=search] { width: 100%; }
+select { width: 100%; margin-top: 8px; }
+input[type=search] { width: 100%; }
 button { cursor: pointer; }
 button:hover { border-color: var(--accent); }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
